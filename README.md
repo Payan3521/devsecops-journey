@@ -4,5 +4,6 @@ Notas y laboratorios del recorrido DevSecOps.
 
 ## Contenido
 
-- [Tríada CIA y vocabulario de riesgo](Triada-CIA.md)
-- [Cómo operan los ataques: cadena de ataque, Kill Chain y MITRE ATT&CK](Como-Operan-Los-Ataques.md)
+1. [Tríada CIA y vocabulario de riesgo](teoria/triada-cia/Triada-CIA.md)
+2. [Cómo operan los ataques: cadena de ataque, Kill Chain y MITRE ATT&CK](teoria/como-operan-los-ataques/Como-Operan-Los-Ataques.md)
+3. [Estándares de identificación y severidad (la sopa de siglas)](teoria/estandares-identificacion-severidad/Estandares-Identificacion-Severidad.md)
