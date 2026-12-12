@@ -1,0 +1,33 @@
+title: Intento de inyección SQL en el login
+id: e5e92647-635b-4a6c-9df2-17559c94d157
+status: experimental
+description: Detecta patrones de SQLi en el cuerpo del endpoint de login del Laboratorio 1.
+references:
+  - https://owasp.org/www-community/attacks/SQL_Injection
+  - ../../laboratorio1/vulnerable/Auditoria.md
+author: DevSecOps Journey - Laboratorio 3
+date: 2026-12-03
+tags:
+  - attack.initial_access
+  - attack.t1190
+  - lab3.sqli
+logsource:
+  category: web
+  product: spring_boot
+detection:
+  selection_login:
+    http.request.method: POST
+    url.path: /api/login
+  selection_payload:
+    http.request.body.content|contains:
+      - "' or "
+      - "union select"
+      - "sleep("
+      - "information_schema"
+      - "--"
+  condition: selection_login and selection_payload
+falsepositives:
+  - Pruebas de seguridad autorizadas.
+  - Nombres o contraseñas que contengan guiones dobles, con el cuerpo ya redactado.
+level: high
+x-lab3-id: sqli-login

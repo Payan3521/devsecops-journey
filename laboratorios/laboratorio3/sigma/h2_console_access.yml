@@ -1,0 +1,26 @@
+title: Acceso a la consola H2 expuesta
+id: 25ccf53d-3732-4338-a464-91993a1c8e4a
+status: experimental
+description: Detecta peticiones exitosas a la consola H2, que no debería estar expuesta en el servicio de login.
+references:
+  - https://cwe.mitre.org/data/definitions/489.html
+  - ../../laboratorio1/vulnerable/Auditoria.md
+author: DevSecOps Journey - Laboratorio 3
+date: 2026-12-03
+tags:
+  - attack.initial_access
+  - attack.t1190
+  - lab3.h2-console
+logsource:
+  category: web
+  product: spring_boot
+detection:
+  selection:
+    url.path|startswith: /h2-console
+    http.response.status_code: 200
+  condition: selection
+falsepositives:
+  - Acceso administrativo local durante mantenimiento.
+  - Pruebas del laboratorio contra localhost.
+level: high
+x-lab3-id: h2-console-access

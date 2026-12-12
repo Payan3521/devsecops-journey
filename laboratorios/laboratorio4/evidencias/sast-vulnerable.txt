@@ -1,0 +1,3 @@
+SpotBugs + FindSecBugs: vulnerable
+Hallazgos: 1
+- OBL_UNSATISFIED_OBLIGATION (prioridad 2) en com.devsecops.lab4.service.ExportService:28

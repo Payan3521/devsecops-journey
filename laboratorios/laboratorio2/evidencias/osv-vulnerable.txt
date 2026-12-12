@@ -1,0 +1,165 @@
+Componentes analizados: 8
+Hallazgos: 31
+
+== com.fasterxml.jackson.core:jackson-core 2.13.0
+  CVE:  CVE-2025-52999
+  CWE:  CWE-121
+  CVSS: CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+  Resumen: jackson-core can throw a StackoverflowError when processing deeply nes
+
+  CVE:  CVE-2026-68494
+  CWE:  CWE-770
+  CVSS: CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+  Resumen: jackson-core: Async parser maxNumberLength bypass via chunked digit ac
+
+  CVE:  CVE-2026-89425
+  CWE:  CWE-400, CWE-770
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+  Resumen: jackson-core: UTF8DataInputJsonParser._reportInvalidToken() missing ma
+
+== com.fasterxml.jackson.core:jackson-databind 2.13.0
+  CVE:  CVE-2020-36518
+  CWE:  CWE-787
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+  Resumen: Deeply nested json in jackson-databind
+
+  CVE:  CVE-2021-46877
+  CWE:  CWE-770
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+  Resumen: jackson-databind possible Denial of Service if using JDK serialization
+
+  CVE:  CVE-2022-42003
+  CWE:  CWE-400, CWE-502
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+  Resumen: Uncontrolled Resource Consumption in Jackson-databind
+
+  CVE:  CVE-2022-42004
+  CWE:  CWE-400, CWE-502
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+  Resumen: Uncontrolled Resource Consumption in FasterXML jackson-databind
+
+  CVE:  CVE-2026-19032
+  CWE:  CWE-470, CWE-610
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
+  Resumen: jackson-databind: Path Deserialization Missing Scheme Allowlist for Fi
+
+  CVE:  CVE-2026-50193
+  CWE:  CWE-400
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+  Resumen: jackson-databind: Deeply nested JsonNode throws StackOverflowError for
+
+  CVE:  CVE-2026-54512
+  CWE:  CWE-184, CWE-502
+  CVSS: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
+  Resumen: jackson-databind has a PolymorphicTypeValidator bypass via generic typ
+
+  CVE:  CVE-2026-54513
+  CWE:  CWE-184
+  CVSS: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
+  Resumen: jackson-databind has an array subtype allowlist bypass in BasicPolymor
+
+  CVE:  CVE-2026-54514
+  CWE:  CWE-918
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+  Resumen: jackson-databind: InetSocketAddress deserialization triggers eager DNS
+
+  CVE:  CVE-2026-54515
+  CWE:  CWE-915
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
+  Resumen: jackson-databind has case-insensitive deserialization bypasses per-pro
+
+  CVE:  CVE-2026-59889
+  CWE:  CWE-863
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N
+  Resumen: jackson-databind: @JsonView bypassed for @JsonUnwrapped container prop
+
+  CVE:  CVE-2026-77310
+  CWE:  CWE-918
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+  Resumen: jackson-databind: Incomplete fix for CVE-2026-54514: eager DNS resolut
+
+  CVE:  CVE-2026-83557
+  CWE:  CWE-502, CWE-915
+  CVSS: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L
+  Resumen: jackson-databind: Comparable missing from DefaultBaseTypeLimitingValid
+
+  CVE:  CVE-2026-91776
+  CWE:  CWE-400
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+  Resumen: jackson-databind retains every unknown raw type ID 
+
+  CVE:  CVE-2026-91777
+  CWE:  CWE-400
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+  Resumen: jackson-databind quadratic forward-reference completion 
+
+== commons-io:commons-io 2.6
+  CVE:  CVE-2021-29425
+  CWE:  CWE-20, CWE-22
+  CVSS: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N
+  Resumen: Path Traversal and Improper Input Validation in Apache Commons IO
+
+  CVE:  CVE-2024-47554
+  CWE:  CWE-400
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+  Resumen: Apache Commons IO: Possible denial of service attack on untrusted inpu
+
+== org.apache.commons:commons-lang3 3.11
+  CVE:  CVE-2025-48924
+  CWE:  CWE-674
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N
+  Resumen: Apache Commons Lang is vulnerable to Uncontrolled Recursion when proce
+
+== org.apache.commons:commons-text 1.9
+  CVE:  CVE-2022-42889
+  CWE:  CWE-94
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+  Resumen: Arbitrary code execution in Apache Commons Text
+
+== org.apache.logging.log4j:log4j-api 2.14.1
+  CVE:  CVE-2026-49844
+  CWE:  CWE-116
+  CVSS: CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N
+  Resumen: Apache Log4j API: Improper encoding of non-finite floating-point value
+
+== org.apache.logging.log4j:log4j-core 2.14.1
+  CVE:  CVE-2021-44228
+  CWE:  CWE-20, CWE-400, CWE-502, CWE-917
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H
+  Resumen: Remote code injection in Log4j
+
+  CVE:  CVE-2021-44832
+  CWE:  CWE-20, CWE-74
+  CVSS: CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H
+  Resumen: Improper Input Validation and Injection in Apache Log4j2
+
+  CVE:  CVE-2021-45046
+  CWE:  CWE-502, CWE-917
+  CVSS: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H
+  Resumen: Incomplete fix for Apache Log4j vulnerability
+
+  CVE:  CVE-2021-45105
+  CWE:  CWE-20, CWE-674
+  CVSS: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H
+  Resumen: Apache Log4j2 vulnerable to Improper Input Validation and Uncontrolled
+
+  CVE:  CVE-2025-68161
+  CWE:  CWE-297
+  CVSS: CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N
+  Resumen: Apache Log4j does not verify the TLS hostname in its Socket Appender
+
+  CVE:  CVE-2026-34477
+  CWE:  CWE-297
+  CVSS: CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N
+  Resumen: Apache Log4j Core: `verifyHostName` attribute silently ignored in TLS 
+
+  CVE:  CVE-2026-34479
+  CWE:  CWE-116
+  CVSS: CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N
+  Resumen: Apache Log4j 1 to Log4j 2 bridge: silent log event loss in Log4j1XmlLa
+
+  CVE:  CVE-2026-34480
+  CWE:  CWE-116
+  CVSS: CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N
+  Resumen: Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped
+

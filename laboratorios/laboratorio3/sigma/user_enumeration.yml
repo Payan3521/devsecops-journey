@@ -1,0 +1,32 @@
+title: Enumeración de usuarios en el login
+id: 709a2d74-d70c-4b6b-9d9b-28000cc6deac
+status: experimental
+description: Detecta respuestas que distinguen entre usuario inexistente, cuenta inactiva y contraseña incorrecta.
+references:
+  - https://cwe.mitre.org/data/definitions/204.html
+  - ../../laboratorio1/vulnerable/Auditoria.md
+author: DevSecOps Journey - Laboratorio 3
+date: 2026-12-03
+tags:
+  - attack.reconnaissance
+  - attack.t1589
+  - attack.t1087
+  - lab3.enumeration
+logsource:
+  category: authentication
+  product: spring_boot
+detection:
+  selection:
+    event.category: authentication
+    event.action: user_login
+    event.outcome: failure
+    url.path: /api/login
+    app.auth.reason:
+      - usuario_no_encontrado
+      - cuenta_inactiva
+  condition: selection
+falsepositives:
+  - Errores legítimos al escribir el nombre de usuario.
+  - Empleados que intentan entrar con una cuenta desactivada.
+level: low
+x-lab3-id: user-enumeration

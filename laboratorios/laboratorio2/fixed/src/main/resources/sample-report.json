@@ -1,0 +1,8 @@
+{
+  "owner": "ana",
+  "project": "payments-api",
+  "critical": 2,
+  "high": 5,
+  "medium": 8,
+  "low": 1
+}

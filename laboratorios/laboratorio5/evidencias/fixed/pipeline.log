@@ -1,0 +1,12 @@
+Build/test [fixed]: PASS en 2.15s
+  build: PASS
+  smoke-test: PASS
+SAST: 1 archivos, 0 hallazgos -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/fixed/sast.json
+SCA: 1 dependencias, 0 hallazgos (OSV) -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/fixed/sca.json
+Secret scan: 5 archivos, 0 hallazgos -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/fixed/secret-scan.json
+IaC scan: 2 archivos, 0 hallazgos -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/fixed/iac-scan.json
+DAST: 0 hallazgos -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/fixed/dast.json
+Quality gate: PASS — sin hallazgos sobre el umbral
+  Reportes: 6, hallazgos: 0, bloqueantes >= HIGH: 0
+  Evidencia: /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/fixed/quality-gate.json / /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/fixed/quality-gate.md
+[fixed] resumen de etapas: build=0 sast=0 sca=0  secret=0 iac=0 dast=0 gate=0

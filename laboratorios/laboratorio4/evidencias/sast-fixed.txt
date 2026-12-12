@@ -1,0 +1,2 @@
+SpotBugs + FindSecBugs: fixed
+Hallazgos: 0

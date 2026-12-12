@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab5-vulnerable
+  labels:
+    app: lab5
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab5
+  template:
+    metadata:
+      labels:
+        app: lab5
+    spec:
+      hostNetwork: true
+      containers:
+        - name: app
+          image: devsecops/lab5:latest
+          securityContext:
+            privileged: true
+          env:
+            - name: DB_PASSWORD
+              value: "SuperSecret123!"
+            - name: API_TOKEN
+              value: "ghp_FAKE1234567890abcdefghijklmnopqrstuv"
+          ports:
+            - containerPort: 8080

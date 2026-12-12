@@ -1,0 +1,47 @@
+Build/test [vulnerable]: PASS en 2.2s
+  build: PASS
+  smoke-test: PASS
+SAST: 1 archivos, 4 hallazgos -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/vulnerable/sast.json
+  [HIGH] SAST-JAVA-002 src/main/java/com/devsecops/lab5/App.java:69
+  [MEDIUM] SAST-JAVA-004 src/main/java/com/devsecops/lab5/App.java:85
+  [HIGH] SAST-JAVA-001 src/main/java/com/devsecops/lab5/App.java:128
+  [MEDIUM] SAST-JAVA-003 src/main/java/com/devsecops/lab5/App.java:135
+SCA: 1 dependencias, 8 hallazgos (OSV) -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/vulnerable/sca.json
+  [MEDIUM] org.apache.logging.log4j:log4j-core 2.14.1 -> GHSA-3pxv-7cmr-fjr4
+  [MEDIUM] org.apache.logging.log4j:log4j-core 2.14.1 -> GHSA-6hg6-v5c8-fphq
+  [CRITICAL] org.apache.logging.log4j:log4j-core 2.14.1 -> GHSA-7rjr-3q55-vv33
+  [MEDIUM] org.apache.logging.log4j:log4j-core 2.14.1 -> GHSA-8489-44mv-ggj8
+  [MEDIUM] org.apache.logging.log4j:log4j-core 2.14.1 -> GHSA-h383-gmxw-35v2
+  [CRITICAL] org.apache.logging.log4j:log4j-core 2.14.1 -> GHSA-jfh8-c2jp-5v3q
+  [HIGH] org.apache.logging.log4j:log4j-core 2.14.1 -> GHSA-p6xc-xr62-6r2g
+  [MEDIUM] org.apache.logging.log4j:log4j-core 2.14.1 -> GHSA-vc5p-v9hr-52mj
+Secret scan: 5 archivos, 8 hallazgos -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/vulnerable/secret-scan.json
+  [HIGH] Dockerfile:7 SECRET-HARDCODED-CREDENTIAL
+  [CRITICAL] Dockerfile:8 SECRET-GITHUB-TOKEN
+  [HIGH] k8s/deployment.yaml:25 SECRET-YAML-PLAINTEXT
+  [CRITICAL] k8s/deployment.yaml:27 SECRET-GITHUB-TOKEN
+  [CRITICAL] src/main/java/com/devsecops/lab5/App.java:28 SECRET-GITHUB-TOKEN
+  [HIGH] src/main/java/com/devsecops/lab5/App.java:29 SECRET-HARDCODED-CREDENTIAL
+  [CRITICAL] src/main/resources/application.properties:2 SECRET-GITHUB-TOKEN
+  [HIGH] src/main/resources/application.properties:3 SECRET-HARDCODED-CREDENTIAL
+IaC scan: 2 archivos, 10 hallazgos -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/vulnerable/iac-scan.json
+  [HIGH] Dockerfile:2 IAC-DOCKER-001
+  [HIGH] Dockerfile:11 IAC-DOCKER-003
+  [MEDIUM] Dockerfile:5 IAC-DOCKER-004
+  [LOW] Dockerfile:1 IAC-DOCKER-005
+  [HIGH] k8s/deployment.yaml:20 IAC-K8S-001
+  [CRITICAL] k8s/deployment.yaml:22 IAC-K8S-002
+  [HIGH] k8s/deployment.yaml:17 IAC-K8S-003
+  [MEDIUM] k8s/deployment.yaml:1 IAC-K8S-004
+  [LOW] k8s/deployment.yaml:1 IAC-K8S-005
+  [LOW] k8s/deployment.yaml:1 IAC-K8S-006
+DAST: 5 hallazgos -> /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/vulnerable/dast.json
+  [MEDIUM] DAST-HEADERS-001 Faltan cabeceras de seguridad HTTP
+  [HIGH] DAST-XSS-001 Entrada reflejada sin escapar (XSS reflejado)
+  [HIGH] DAST-ERROR-001 Manejo de errores verboso con detalles internos
+  [HIGH] DAST-AUTH-001 Endpoint de administración sin autenticación
+  [CRITICAL] DAST-DEBUG-001 Endpoint de depuración expone secretos
+Quality gate: FAIL — 22 hallazgo(s) >= HIGH
+  Reportes: 6, hallazgos: 35, bloqueantes >= HIGH: 22
+  Evidencia: /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/vulnerable/quality-gate.json / /home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio5/evidencias/vulnerable/quality-gate.md
+[vulnerable] resumen de etapas: build=0 sast=0 sca=0  secret=0 iac=0 dast=0 gate=1

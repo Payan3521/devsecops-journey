@@ -1,0 +1,189 @@
+name: DevSecOps Pipeline
+
+on:
+  push:
+    paths:
+      - "laboratorios/laboratorio5/**"
+  pull_request:
+    paths:
+      - "laboratorios/laboratorio5/**"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Versión a analizar"
+        required: true
+        default: fixed
+        type: choice
+        options:
+          - fixed
+          - vulnerable
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab5-devsecops-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LAB: laboratorios/laboratorio5
+  TARGET: ${{ github.event.inputs.target || 'fixed' }}
+  GATE_THRESHOLD: HIGH
+
+jobs:
+  build-test:
+    name: Build & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build y smoke test
+        run: |
+          mkdir -p "$LAB/evidencias/$TARGET"
+          python3 "$LAB/scripts/build-test.py" \
+            --app-dir "$LAB/$TARGET" \
+            --report "$LAB/evidencias/$TARGET/build-test.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-build-test-${{ env.TARGET }}
+          path: laboratorios/laboratorio5/evidencias/${{ env.TARGET }}/build-test.json
+
+  sast:
+    name: SAST
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Análisis estático
+        run: |
+          mkdir -p "$LAB/evidencias/$TARGET"
+          python3 "$LAB/scripts/sast.py" \
+            --target "$LAB/$TARGET" \
+            --report "$LAB/evidencias/$TARGET/sast.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-sast-${{ env.TARGET }}
+          path: laboratorios/laboratorio5/evidencias/${{ env.TARGET }}/sast.json
+
+  sca:
+    name: SCA (OSV)
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias vulnerables
+        run: |
+          mkdir -p "$LAB/evidencias/$TARGET"
+          python3 "$LAB/scripts/sca-scan.py" \
+            --app-dir "$LAB/$TARGET" \
+            --report "$LAB/evidencias/$TARGET/sca.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-sca-${{ env.TARGET }}
+          path: laboratorios/laboratorio5/evidencias/${{ env.TARGET }}/sca.json
+
+  secret-scan:
+    name: Secret scanning
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Búsqueda de secretos
+        run: |
+          mkdir -p "$LAB/evidencias/$TARGET"
+          python3 "$LAB/scripts/secret-scan.py" \
+            --target "$LAB/$TARGET" \
+            --report "$LAB/evidencias/$TARGET/secret-scan.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-secret-scan-${{ env.TARGET }}
+          path: laboratorios/laboratorio5/evidencias/${{ env.TARGET }}/secret-scan.json
+
+  iac-scan:
+    name: IaC scanning
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dockerfile y Kubernetes
+        run: |
+          mkdir -p "$LAB/evidencias/$TARGET"
+          python3 "$LAB/scripts/iac-scan.py" \
+            --target "$LAB/$TARGET" \
+            --report "$LAB/evidencias/$TARGET/iac-scan.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-iac-scan-${{ env.TARGET }}
+          path: laboratorios/laboratorio5/evidencias/${{ env.TARGET }}/iac-scan.json
+
+  dast:
+    name: DAST
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mini DAST contra la app
+        run: |
+          mkdir -p "$LAB/evidencias/$TARGET"
+          (cd "$LAB/$TARGET" && mvn -q -DskipTests package)
+          python3 "$LAB/scripts/dast.py" \
+            --app-dir "$LAB/$TARGET" \
+            --report "$LAB/evidencias/$TARGET/dast.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report-dast-${{ env.TARGET }}
+          path: laboratorios/laboratorio5/evidencias/${{ env.TARGET }}/dast.json
+
+  quality-gate:
+    name: Quality gate (HIGH)
+    runs-on: ubuntu-latest
+    needs: [sast, sca, secret-scan, iac-scan, dast]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recuperar reportes
+        uses: actions/download-artifact@v4
+        with:
+          pattern: report-*-${{ env.TARGET }}
+          merge-multiple: true
+          path: laboratorios/laboratorio5/evidencias/${{ env.TARGET }}
+      - name: Evaluar umbral de severidad
+        run: |
+          python3 "$LAB/scripts/quality-gate.py" \
+            --reports-dir "$LAB/evidencias/$TARGET" \
+            --threshold "$GATE_THRESHOLD"
+      - name: Publicar resumen
+        if: always()
+        run: |
+          if [ -f "$LAB/evidencias/$TARGET/quality-gate.md" ]; then
+            cat "$LAB/evidencias/$TARGET/quality-gate.md" >> "$GITHUB_STEP_SUMMARY"
+          fi

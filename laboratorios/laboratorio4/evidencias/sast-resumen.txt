@@ -1,0 +1,11 @@
+== vulnerable ==
+SpotBugs + FindSecBugs: vulnerable
+Hallazgos: 1
+- OBL_UNSATISFIED_OBLIGATION (prioridad 2) en com.devsecops.lab4.service.ExportService:28
+
+== fixed ==
+SpotBugs + FindSecBugs: fixed
+Hallazgos: 0
+
+spotbugs:check vulnerable -> exit=1 (se espera != 0 por el hallazgo intencional)
+spotbugs:check fixed      -> exit=0 (se espera 0)

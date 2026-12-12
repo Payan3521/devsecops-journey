@@ -1,0 +1,5 @@
+**/target/
+evidencias/*/build.log
+evidencias/*/*.json
+evidencias/*/*.md
+!evidencias/resumen.md

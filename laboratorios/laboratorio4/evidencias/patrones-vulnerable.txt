@@ -1,0 +1,14 @@
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/Lab4Server.java:41:        executor = Executors.newCachedThreadPool(runnable -> {
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/Lab4Server.java:122:                "cpuMaxIterations", CpuService.MAX_ITERATIONS,
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/Lab4Server.java:123:                "payloadMaxBytes", PayloadService.MAX_BYTES,
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/CpuService.java:12:    public static final int MAX_ITERATIONS = Integer.MAX_VALUE;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/PayloadService.java:11:    public static final int MAX_BYTES = Integer.MAX_VALUE;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/PayloadService.java:14:        return input.readAllBytes().length;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/PayloadService.java:18:        return MAX_BYTES;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/ExportService.java:28:        FileInputStream input = new FileInputStream(dataFile.toFile());
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/ExportService.java:32:        byte[] bytes = input.readAllBytes();
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/ExportService.java:56:        return Integer.MAX_VALUE;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/DelayService.java:8:    public static final long MAX_DELAY_MS = Long.MAX_VALUE;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/SearchService.java:12:    private static final Map<String, String> CACHE = new HashMap<>();
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/SearchService.java:66:        return Integer.MAX_VALUE;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/vulnerable/src/main/java/com/devsecops/lab4/service/SearchService.java:70:        return Integer.MAX_VALUE;

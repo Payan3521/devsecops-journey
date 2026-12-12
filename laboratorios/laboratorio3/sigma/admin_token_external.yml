@@ -1,0 +1,34 @@
+title: Uso de token ADMIN desde una red no administrativa
+id: a7aef435-e668-4bef-bb11-db0304f8d1dd
+status: experimental
+description: Detecta el uso exitoso de un token con rol ADMIN desde fuera de la red administrativa.
+references:
+  - https://attack.mitre.org/techniques/T1078/
+  - ../../laboratorio1/vulnerable/Auditoria.md
+author: DevSecOps Journey - Laboratorio 3
+date: 2026-12-03
+tags:
+  - attack.defense_evasion
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1078
+  - lab3.admin-token
+logsource:
+  category: authentication
+  product: spring_boot
+detection:
+  selection:
+    event.category: authentication
+    event.action: token_used
+    event.outcome: success
+    url.path: /api/me
+    user.role: ADMIN
+  filter_admin_net:
+    source.ip|cidr:
+      - 10.20.0.0/16
+  condition: selection and not filter_admin_net
+falsepositives:
+  - Administradores trabajando en remoto sin VPN.
+  - Allowlist de red desactualizada durante una migración.
+level: high
+x-lab3-id: admin-token-external

@@ -1,0 +1,12 @@
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/Lab4Server.java:145:                "cpuMaxIterations", CpuService.MAX_ITERATIONS,
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/Lab4Server.java:146:                "payloadMaxBytes", PayloadService.MAX_BYTES,
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/CpuService.java:11:    public static final int MAX_ITERATIONS = 100_000;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/CpuService.java:17:        if (iterations > MAX_ITERATIONS) {
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/CpuService.java:18:            throw new ValidationException("n excede el maximo de " + MAX_ITERATIONS);
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/PayloadService.java:11:    public static final int MAX_BYTES = 16 * 1024;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/PayloadService.java:14:        if (declaredLength > MAX_BYTES) {
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/PayloadService.java:15:            throw new PayloadTooLargeException("cuerpo excede el maximo de " + MAX_BYTES + " bytes");
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/PayloadService.java:22:            if (total > MAX_BYTES) {
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/PayloadService.java:23:                throw new PayloadTooLargeException("cuerpo excede el maximo de " + MAX_BYTES + " bytes");
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/PayloadService.java:30:        return MAX_BYTES;
+/home/payan/Escritorio/LAB_APPSEC/devsecops-journey/laboratorios/laboratorio4/fixed/src/main/java/com/devsecops/lab4/service/ExportService.java:28:            byte[] bytes = input.readAllBytes();

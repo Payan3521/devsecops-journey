@@ -1,0 +1,8 @@
+     [java] The following classes needed for analysis were missing:
+     [java]   hashCode
+     [java]   toString
+     [java]   equals
+     [java]   makeConcatWithConstants
+     [java]   newThread
+     [java]   handle
+     [java]   run
