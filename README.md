@@ -2,17 +2,32 @@
 
 Notas y laboratorios del recorrido DevSecOps.
 
-## Teoría
+## Teoría por semanas
 
-1. [Tríada CIA y vocabulario de riesgo](teoria/triada-cia/Triada-CIA.md)
-2. [Cómo operan los ataques: cadena de ataque, Kill Chain y MITRE ATT&CK](teoria/como-operan-los-ataques/Como-Operan-Los-Ataques.md)
-3. [Estándares de identificación y severidad (la sopa de siglas)](teoria/estandares-identificacion-severidad/Estandares-Identificacion-Severidad.md)
-4. [Referencia completa: numeración CWE/CVE/CVSS/CPE/CAPEC](teoria/estandares-identificacion-severidad/Referencia-Completa-Numeracion.md)
-5. [Los 6 principios de diseño seguro (Saltzer & Schroeder)](teoria/principios-diseno-seguro/Principios-Diseno-Seguro.md)
-6. [Cadena de suministro y dependencias: SBOM, SCA y triage](teoria/cadena-suministro-dependencias/Cadena-Suministro-Dependencias.md)
-7. [Modelado de amenazas y detección: STRIDE, Kill Chain, ATT&CK y Sigma](teoria/modelado-amenazas-deteccion/Modelado-Amenazas-Deteccion.md)
-8. [Calidad, recursos y DoS: cuando un bug de calidad se vuelve incidente](teoria/calidad-recursos-dos/Calidad-Recursos-DoS.md)
-9. [Pipeline DevSecOps: SAST, DAST, secretos, IaC y quality gates](teoria/pipeline-devsecops/Pipeline-DevSecOps.md)
+Cada semana se estudia desde un PDF consolidado:
+
+- [Semana 1 — Fundamentos de AppSec](pdfs/semana1.pdf)
+
+El flujo es **Markdown → PDF → limpiar `teoria/`**:
+
+1. Escribe los apuntes de la semana en `teoria/` (un `.md` por bloque; opcionalmente un `00-portada.md`).
+2. Genera el PDF:
+
+   ```bash
+   ./scripts/build-pdf.sh 2 "Redes y Linux"
+   ```
+
+3. Revisa `pdfs/semana2.pdf`.
+4. Cuando esté validado, borra las fuentes y deja `teoria/` limpia:
+
+   ```bash
+   ./scripts/build-pdf.sh 2 "Redes y Linux" --remove-sources
+   ```
+
+El script toma todos los `.md` de `teoria/` en orden alfabético, aplica la
+plantilla de `scripts/header.tex`, añade una portada automática
+(`scripts/portada.tex`) si la semana no trae la suya y compila con
+`pandoc` + `xelatex`. Requiere `pandoc`, TeX Live con `xelatex` y `poppler`.
 
 ## Laboratorios
 

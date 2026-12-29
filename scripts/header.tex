@@ -1,0 +1,99 @@
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{geometry}
+\geometry{letterpaper, margin=2.2cm, top=2.5cm, bottom=2.3cm, headheight=15pt}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{fvextra}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs,longtable,array}
+\usepackage{tocloft}
+\usepackage{seqsplit}
+\usepackage{etoolbox}
+\usepackage{pagecolor}
+\usepackage{multicol}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Guia de estudio: DevSecOps y AppSec},
+  pdfsubject={Apuntes de teoria de DevSecOps y AppSec},
+  pdfkeywords={DevSecOps, AppSec, CWE, CVE, CVSS, CPE, STRIDE, SBOM, SAST, DAST, Sigma},
+  pdflang={es}
+}
+
+\definecolor{ink}{HTML}{1B2430}
+\definecolor{accent}{HTML}{0E7C86}
+\definecolor{accentdeep}{HTML}{0A5B62}
+\definecolor{warm}{HTML}{C2410C}
+\definecolor{soft}{HTML}{EEF5F4}
+\definecolor{softwarm}{HTML}{FDF3EC}
+\definecolor{graytx}{HTML}{5B6673}
+\definecolor{codebg}{HTML}{F6F8F7}
+\definecolor{codeframe}{HTML}{D9D4CC}
+
+\setmainfont{DejaVu Serif}[Ligatures=TeX]
+\setsansfont{DejaVu Sans}[Ligatures=TeX]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\let\origtexttt\texttt
+\renewcommand{\texttt}[1]{\origtexttt{\seqsplit{#1}}}
+\setlength{\emergencystretch}{1.5em}
+
+\renewcommand{\cftsecfont}{\sffamily\bfseries\color{ink}}
+\renewcommand{\cftsecpagefont}{\sffamily\bfseries\color{accentdeep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecfont}{\sffamily\small\color{graytx}}
+\renewcommand{\cftsubsecpagefont}{\sffamily\small\color{graytx}}
+\setcounter{tocdepth}{1}
+\setlength{\cftbeforesecskip}{9pt}
+\setlength{\cftbeforesubsecskip}{2pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.06}
+
+\titleformat{\section}[block]
+  {\sffamily\LARGE\bfseries\color{ink}}
+  {\colorbox{accent}{\textcolor{white}{\strut\thesection}}\hspace{10pt}}
+  {0pt}{}
+  [{\vspace{2pt}\color{accent}\titlerule[1.3pt]}]
+\titlespacing*{\section}{0pt}{2.2em}{1.0em}
+
+\titleformat{\subsection}[hang]
+  {\sffamily\large\bfseries\color{accentdeep}}
+  {\thesubsection}{9pt}{}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.5em}
+
+\titleformat{\subsubsection}[hang]
+  {\sffamily\normalsize\bfseries\color{ink}}
+  {}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em}{0.3em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{graytx}Guía de estudio · DevSecOps}
+\fancyhead[R]{\sffamily\footnotesize\color{graytx}\nouppercase{\rightmark}}
+\fancyfoot[C]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{{\color{accent!55}\hrule width\headwidth height 0.5pt}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ ·\ #1}}
+
+\renewenvironment{quote}
+  {\begin{tcolorbox}[enhanced,breakable,colback=soft,colframe=accent!45,boxrule=0.7pt,arc=2pt,left=9pt,right=9pt,top=6pt,bottom=6pt]}
+  {\end{tcolorbox}}
+
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
+\fvset{fontsize=\small}
+\renewenvironment{Shaded}{\begin{tcolorbox}[enhanced,breakable,colback=codebg,colframe=codeframe,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]}{\end{tcolorbox}}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.15em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.15em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.28}
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\tabcolsep}{4pt}
+\arrayrulecolor{accent!60}
+\setlength{\LTpre}{0.4em}
+\setlength{\LTpost}{0.8em}
